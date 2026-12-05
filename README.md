@@ -8,6 +8,18 @@
 
 A multi-agent motor claims desk on Google ADK and Gemini: it takes the first notice of loss in the claimant's language, prices the damage from photos, explains cover with clause citations, flags fraud signals and recovery opportunities, and hands a scored file to a human adjuster.
 
+## The problem it solves
+
+When a driver has an accident, the first few days of the claim decide how it goes, and on most motor claims desks those days are slow and manual:
+
+- **Intake is patchy.** First-notice-of-loss calls miss key details (time, place, third party, police report), so handlers call back and the clock keeps running. Claimants who don't speak the desk's language wait even longer.
+- **Photo review is a queue.** Damage photos sit until a desk assessor can price them, even for simple bumper-and-headlamp jobs.
+- **Coverage answers vary.** Whether something is covered depends on who answers the phone, and the answer rarely points to the policy clause behind it.
+- **Fraud and recoveries get missed.** Red flags such as late reporting, a brand-new policy, or photos that don't match the story are spotted inconsistently. Money that could be recovered from an at-fault third party slips through because nobody read the narrative closely.
+- **A chatbot alone is risky.** An LLM that quotes payouts or declines claims can invent numbers, leak personal data and make decisions nobody can explain.
+
+This agent handles the front of the process and leaves decisions with adjusters. It collects a complete FNOL in the claimant's language, prices damage from photos, answers coverage questions with clause citations, scores fraud signals with transparent rules, spots subrogation opportunities, and hands the adjuster a scored file. Fraud scoring can fast-track a claim or send it for review, but it has no option to deny, and soft evidence never turns into a decline: anything that looks like a reason to decline goes to a person.
+
 ## Overview
 
 Motor claims teams lose days at the front of the process. Intake calls miss details, photo review waits for a desk assessor, coverage answers depend on who picks up the phone, and recoverable third-party losses slip through because nobody read the narrative closely. This project puts an ADK agent graph in front of that process. Gemini handles the conversation and the photos; every number, coverage position and risk score comes from plain, tested Python, and anything that looks like a reason to decline goes to a person instead.
