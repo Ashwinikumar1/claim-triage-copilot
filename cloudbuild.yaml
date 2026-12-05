@@ -1,0 +1,22 @@
+# Copyright 2026 Ashwini Kumar
+# SPDX-License-Identifier: Apache-2.0
+#
+# CI: lint and offline tests. No credentials needed; every live path is behind env flags.
+#   gcloud builds submit --config cloudbuild.yaml .
+steps:
+  - id: lint-and-test
+    name: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    entrypoint: bash
+    env:
+      - UV_LINK_MODE=copy
+      - CLAIMSDESK_SQLITE_PATH=/tmp/claims.db
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        uv sync --frozen
+        uv run ruff check .
+        uv run pytest -q
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 900s

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Larkspur Claims Desk</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="{{ base }}/static/style.css">
 </head>
 <body>
   <header>
@@ -27,7 +27,7 @@
     <tbody>
     {% for c in claims %}
       <tr>
-        <td><a href="/claims/{{ c.claim_id }}">{{ c.claim_id }}</a></td>
+        <td><a href="{{ base }}/claims/{{ c.claim_id }}">{{ c.claim_id }}</a></td>
         <td>{{ c.claimant_masked }}</td>
         <td>{{ c.incident_type }} &middot; {{ c.incident_date }}</td>
         <td class="num">{{ "{:,.2f}".format(c.estimate_total) }}</td>

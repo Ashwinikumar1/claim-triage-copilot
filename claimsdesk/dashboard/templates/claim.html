@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ c.claim_id }} &middot; Larkspur Claims Desk</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="{{ base }}/static/style.css">
 </head>
 <body>
   <header>
-    <p><a href="/">&larr; All claims</a></p>
+    <p><a href="{{ base }}/">&larr; All claims</a></p>
     <h1>{{ c.claim_id }}</h1>
     <p class="sub">{{ c.headline }}</p>
   </header>

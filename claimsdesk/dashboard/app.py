@@ -68,6 +68,11 @@ def _valid_id(claim_id: str) -> str:
     return claim_id
 
 
+def _base(request: Request) -> str:
+    """Mount prefix (e.g. /dashboard when served inside the ADK API server)."""
+    return str(request.scope.get("root_path", "")).rstrip("/")
+
+
 def create_app() -> FastAPI:
     # TODO(security): put the dashboard behind Identity-Aware Proxy (Cloud Run + IAP) so
     # only adjusters can read it, and add rate limiting via Cloud Armor in front of it.
@@ -93,7 +98,8 @@ def create_app() -> FastAPI:
             "payable": sum(c.payable for c in claims),
         }
         return templates.TemplateResponse(request, "index.html",
-                                          {"claims": claims, "counts": counts})
+                                          {"claims": claims, "counts": counts,
+                                           "base": _base(request)})
 
     @app.get("/claims/{claim_id}", response_class=HTMLResponse)
     def claim_page(claim_id: str, request: Request,
@@ -101,7 +107,8 @@ def create_app() -> FastAPI:
         record = store.get(_valid_id(claim_id))
         if record is None:
             raise HTTPException(status_code=404, detail="Claim not found")
-        return templates.TemplateResponse(request, "claim.html", {"c": record})
+        return templates.TemplateResponse(request, "claim.html",
+                                          {"c": record, "base": _base(request)})
 
     @app.get("/api/claims", response_model=list[ClaimRecord])
     def api_claims(store: Annotated[ClaimStore, Depends(get_store)], limit: int = 100):
