@@ -22,6 +22,13 @@ from google.genai import types
 
 from claimsdesk import prompts
 from claimsdesk.config import load_settings
+from claimsdesk.guardrails.callbacks import (
+    capture_turn_context,
+    guard_model_input,
+    guard_tool_call,
+    restore_model_output,
+    validate_tool_output,
+)
 from claimsdesk.tools.assessment import assess_vehicle_damage
 from claimsdesk.tools.coverage import check_coverage, get_policy_clause, lookup_policy
 from claimsdesk.tools.handoff import finalize_adjuster_handoff
@@ -43,6 +50,11 @@ def _agent(name: str, description: str, instruction, tools, model, **kwargs) -> 
         instruction=instruction,
         tools=tools,
         generate_content_config=_GENERATION,
+        before_agent_callback=capture_turn_context,
+        before_model_callback=guard_model_input,
+        after_model_callback=restore_model_output,
+        before_tool_callback=guard_tool_call,
+        after_tool_callback=validate_tool_output,
         **kwargs,
     )
 
