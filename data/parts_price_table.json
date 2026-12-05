@@ -1,0 +1,38 @@
+{
+  "_note": "Fictional parts and labour price table for Larkspur Mutual (a made-up insurer). Prices in USD.",
+  "currency": "USD",
+  "labour_rate_per_hour": {"hatchback": 48.0, "sedan": 55.0, "suv": 62.0},
+  "paint_per_panel": {"hatchback": 120.0, "sedan": 140.0, "suv": 165.0},
+  "repair_vs_replace_ratio": 0.7,
+  "total_loss_ratio": 0.75,
+  "segment_by_model": {
+    "Corvana Lite": "hatchback",
+    "Corvana Sport": "hatchback",
+    "Halden Mira": "sedan",
+    "Halden Mira Hybrid": "sedan",
+    "Orvik Terra": "suv",
+    "Orvik Terra X": "suv",
+    "Pellucid E3": "sedan"
+  },
+  "parts": {
+    "front_bumper":   {"zone": "front", "material": "plastic", "painted": true,  "repair_hours": 3.0, "replace": {"hatchback": 310, "sedan": 380, "suv": 460}},
+    "rear_bumper":    {"zone": "rear",  "material": "plastic", "painted": true,  "repair_hours": 3.0, "replace": {"hatchback": 290, "sedan": 360, "suv": 440}},
+    "bonnet":         {"zone": "front", "material": "metal",   "painted": true,  "repair_hours": 4.5, "replace": {"hatchback": 520, "sedan": 640, "suv": 780}},
+    "boot_lid":       {"zone": "rear",  "material": "metal",   "painted": true,  "repair_hours": 4.0, "replace": {"hatchback": 480, "sedan": 590, "suv": 720}},
+    "headlamp":       {"zone": "front", "material": "glass",   "painted": false, "repair_hours": 0.8, "replace": {"hatchback": 210, "sedan": 290, "suv": 360}},
+    "tail_lamp":      {"zone": "rear",  "material": "glass",   "painted": false, "repair_hours": 0.6, "replace": {"hatchback": 140, "sedan": 190, "suv": 230}},
+    "front_fender":   {"zone": "front", "material": "metal",   "painted": true,  "repair_hours": 3.5, "replace": {"hatchback": 260, "sedan": 320, "suv": 390}},
+    "radiator":       {"zone": "front", "material": "metal",   "painted": false, "repair_hours": 2.0, "replace": {"hatchback": 330, "sedan": 410, "suv": 520}},
+    "windscreen":     {"zone": "glass", "material": "glass",   "painted": false, "repair_hours": 0.5, "replace": {"hatchback": 380, "sedan": 450, "suv": 560}},
+    "rear_windscreen":{"zone": "glass", "material": "glass",   "painted": false, "repair_hours": 0.5, "replace": {"hatchback": 300, "sedan": 360, "suv": 430}},
+    "front_door_left":{"zone": "left",  "material": "metal",   "painted": true,  "repair_hours": 4.0, "replace": {"hatchback": 610, "sedan": 720, "suv": 860}},
+    "front_door_right":{"zone": "right","material": "metal",   "painted": true,  "repair_hours": 4.0, "replace": {"hatchback": 610, "sedan": 720, "suv": 860}},
+    "rear_door_left": {"zone": "left",  "material": "metal",   "painted": true,  "repair_hours": 4.0, "replace": {"hatchback": 570, "sedan": 680, "suv": 820}},
+    "rear_door_right":{"zone": "right", "material": "metal",   "painted": true,  "repair_hours": 4.0, "replace": {"hatchback": 570, "sedan": 680, "suv": 820}},
+    "side_mirror":    {"zone": "left",  "material": "plastic", "painted": true,  "repair_hours": 0.7, "replace": {"hatchback": 160, "sedan": 210, "suv": 260}},
+    "wheel_rim":      {"zone": "underbody", "material": "metal", "painted": false, "repair_hours": 1.2, "replace": {"hatchback": 180, "sedan": 240, "suv": 310}},
+    "engine":         {"zone": "front", "material": "metal",   "painted": false, "repair_hours": 14.0, "replace": {"hatchback": 3900, "sedan": 4800, "suv": 6200}},
+    "airbag_module":  {"zone": "interior", "material": "other", "painted": false, "repair_hours": 1.5, "replace": {"hatchback": 900, "sedan": 1100, "suv": 1300}},
+    "roof_panel":     {"zone": "roof",  "material": "metal",   "painted": true,  "repair_hours": 6.0, "replace": {"hatchback": 900, "sedan": 1050, "suv": 1250}}
+  }
+}

@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*key*.json
+credentials*.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local data
+claims.db
+*.sqlite3
+.adk/
+evals/**/.adk/
+*.log
+.DS_Store

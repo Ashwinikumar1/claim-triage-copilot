@@ -1,0 +1,21 @@
+{
+  "_note": "Fictional historical own-damage estimate statistics per segment, used for anomaly scoring.",
+  "currency": "USD",
+  "segments": {
+    "hatchback": {
+      "mean": 920.0,
+      "std": 430.0,
+      "n": 412
+    },
+    "sedan": {
+      "mean": 1140.0,
+      "std": 520.0,
+      "n": 655
+    },
+    "suv": {
+      "mean": 1520.0,
+      "std": 690.0,
+      "n": 388
+    }
+  }
+}

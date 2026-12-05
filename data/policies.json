@@ -1,0 +1,106 @@
+{
+  "_note": "Fictional policy schedules for Larkspur Mutual. All names, plates and numbers are invented.",
+  "policies": [
+    {
+      "policy_number": "LMI-PV-100231",
+      "holder_name": "Mira Castellane",
+      "product": "PV",
+      "wording": "PC-3",
+      "vehicle_registration": "LKM-4821",
+      "vehicle_make_model": "Halden Mira",
+      "vehicle_year": 2023,
+      "inception_date": "2026-03-01",
+      "expiry_date": "2027-02-28",
+      "deductible": 250,
+      "sum_insured": 21000,
+      "commercial_use": false,
+      "add_ons": ["zero_depreciation", "roadside_assistance"],
+      "prior_claims": []
+    },
+    {
+      "policy_number": "LMI-PV-100457",
+      "holder_name": "Devika Raonar",
+      "product": "PV",
+      "wording": "PC-3",
+      "vehicle_registration": "LKD-7710",
+      "vehicle_make_model": "Corvana Lite",
+      "vehicle_year": 2019,
+      "inception_date": "2026-11-02",
+      "expiry_date": "2027-11-01",
+      "deductible": 300,
+      "sum_insured": 7800,
+      "commercial_use": false,
+      "add_ons": [],
+      "prior_claims": [
+        {"date": "2025-08-14", "type": "collision", "amount": 2100, "insurer": "previous"},
+        {"date": "2026-04-30", "type": "theft", "amount": 950, "insurer": "previous"}
+      ]
+    },
+    {
+      "policy_number": "LMI-PV-100612",
+      "holder_name": "Jonas Feldtmann",
+      "product": "PV",
+      "wording": "PC-3",
+      "vehicle_registration": "LKJ-3305",
+      "vehicle_make_model": "Orvik Terra X",
+      "vehicle_year": 2021,
+      "inception_date": "2026-06-15",
+      "expiry_date": "2027-06-14",
+      "deductible": 400,
+      "sum_insured": 32000,
+      "commercial_use": false,
+      "add_ons": ["engine_protect"],
+      "prior_claims": []
+    },
+    {
+      "policy_number": "LMI-TP-200118",
+      "holder_name": "Lucia Marbrera",
+      "product": "TP",
+      "wording": "PC-3",
+      "vehicle_registration": "LKL-0912",
+      "vehicle_make_model": "Corvana Sport",
+      "vehicle_year": 2016,
+      "inception_date": "2026-02-01",
+      "expiry_date": "2027-01-31",
+      "deductible": 0,
+      "sum_insured": 0,
+      "commercial_use": false,
+      "add_ons": [],
+      "prior_claims": []
+    },
+    {
+      "policy_number": "LMI-PV-100799",
+      "holder_name": "Arjun Kesavel",
+      "product": "PV",
+      "wording": "PC-3",
+      "vehicle_registration": "LKA-5520",
+      "vehicle_make_model": "Pellucid E3",
+      "vehicle_year": 2024,
+      "inception_date": "2026-01-10",
+      "expiry_date": "2027-01-09",
+      "deductible": 250,
+      "sum_insured": 26000,
+      "commercial_use": false,
+      "add_ons": [],
+      "prior_claims": [
+        {"date": "2026-05-19", "type": "glass", "amount": 410, "insurer": "larkspur"}
+      ]
+    },
+    {
+      "policy_number": "LMI-PV-100845",
+      "holder_name": "Noor Hallevan",
+      "product": "PV",
+      "wording": "PC-3",
+      "vehicle_registration": "LKN-2290",
+      "vehicle_make_model": "Halden Mira Hybrid",
+      "vehicle_year": 2022,
+      "inception_date": "2025-12-20",
+      "expiry_date": "2026-12-19",
+      "deductible": 300,
+      "sum_insured": 18000,
+      "commercial_use": false,
+      "add_ons": ["roadside_assistance"],
+      "prior_claims": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[project]
+name = "adk-insurance-claims-agent"
+version = "0.1.0"
+description = "Multi-agent motor insurance claims assistant built on Google ADK and Gemini on Vertex AI."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Ashwini Kumar", email = "ashwinikumar081@gmail.com" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "google-adk>=1.0.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.7",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+live = [
+    "google-cloud-aiplatform[agent_engines,adk]>=1.90",
+    "google-cloud-firestore>=2.16",
+    "google-cloud-secret-manager>=2.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["claimsdesk"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs/architecture"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"scripts/**" = ["S"]
