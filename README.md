@@ -40,6 +40,10 @@ The insurer, Larkspur Mutual, its policies, customers and vehicles are all ficti
 
 ![GCP architecture](docs/architecture/gcp_architecture.png)
 
+Diagram source: `docs/architecture/gcp_architecture.py` (needs `pip install diagrams` for icons and Graphviz).
+
+The diagram shows the request path; the supporting services below (Secret Manager, Cloud Build, Cloud Storage, logging) sit around it.
+
 - **Vertex AI Agent Engine** runs the ADK agent graph as a managed endpoint (`deployment/agent_engine.py`), with sessions and tracing handled by the platform.
 - **Gemini 2.5 Flash on Vertex AI** powers all seven agents and, with `CLAIMSDESK_LIVE_VISION=TRUE`, reads damage photos using a JSON response schema. The model is set by `CLAIMSDESK_MODEL`.
 - **Cloud Run** is the alternative runtime: the ADK FastAPI server from `get_fast_api_app` with the adjuster dashboard mounted at `/dashboard`, deployed private (`--no-allow-unauthenticated`).
