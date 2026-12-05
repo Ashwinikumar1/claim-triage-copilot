@@ -117,7 +117,7 @@ sequenceDiagram
 ## Repository structure
 
 ```
-adk-insurance-claims-agent/
+insurance-claims-agent/
 ├── claimsdesk/                  # ADK agent package (root_agent lives in agent.py)
 │   ├── agent.py                 # agent graph
 │   ├── prompts.py               # per-agent instructions, rendered with today's date and language
@@ -145,8 +145,8 @@ adk-insurance-claims-agent/
 Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/), and for live runs a Google Cloud project with the Vertex AI API enabled.
 
 ```bash
-git clone https://github.com/Ashwinikumar1/adk-insurance-claims-agent.git
-cd adk-insurance-claims-agent
+git clone https://github.com/Ashwinikumar1/insurance-claims-agent.git
+cd insurance-claims-agent
 uv sync                      # add --extra live for Agent Engine / Firestore clients
 uv run pytest                # offline, no credentials needed
 ```
