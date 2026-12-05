@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larkspur Claims Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Larkspur Claims Desk</h1>
+    <p class="sub">Adjuster queue, sorted by fraud score. Larkspur Mutual is fictional.</p>
+  </header>
+  <section class="tiles">
+    <div class="tile"><span class="n">{{ counts.total }}</span><span>claims</span></div>
+    <div class="tile warn"><span class="n">{{ counts.siu }}</span><span>SIU referrals</span></div>
+    <div class="tile ok"><span class="n">{{ counts.recoveries }}</span><span>recoveries</span></div>
+    <div class="tile"><span class="n">{{ "{:,.0f}".format(counts.payable) }}</span><span>USD payable</span></div>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th>Claim</th><th>Claimant</th><th>Incident</th><th>Estimate</th><th>Coverage</th>
+        <th>Payable</th><th>Fraud</th><th>Route</th><th>Recovery</th><th>Decision</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for c in claims %}
+      <tr>
+        <td><a href="/claims/{{ c.claim_id }}">{{ c.claim_id }}</a></td>
+        <td>{{ c.claimant_masked }}</td>
+        <td>{{ c.incident_type }} &middot; {{ c.incident_date }}</td>
+        <td class="num">{{ "{:,.2f}".format(c.estimate_total) }}</td>
+        <td><span class="pill cov-{{ c.coverage_status }}">{{ c.coverage_status | replace("_", " ") }}</span></td>
+        <td class="num">{{ "{:,.2f}".format(c.payable) }}</td>
+        <td class="num"><span class="score {% if c.fraud_score >= 50 %}high{% elif c.fraud_score >= 25 %}med{% else %}low{% endif %}">{{ "%.0f" | format(c.fraud_score) }}</span></td>
+        <td><span class="pill route-{{ c.route }}">{{ c.route | replace("_", " ") }}</span></td>
+        <td>{% if c.subrogation %}yes{% else %}&ndash;{% endif %}</td>
+        <td>{{ (c.adjuster_decision or "pending") | replace("_", " ") }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="10">No claims yet. Run <code>uv run python scripts/seed_demo_claims.py</code>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

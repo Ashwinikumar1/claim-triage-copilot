@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ c.claim_id }} &middot; Larkspur Claims Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <p><a href="/">&larr; All claims</a></p>
+    <h1>{{ c.claim_id }}</h1>
+    <p class="sub">{{ c.headline }}</p>
+  </header>
+  <section class="tiles">
+    <div class="tile"><span class="n">{{ "{:,.2f}".format(c.estimate_total) }}</span><span>estimate (USD)</span></div>
+    <div class="tile"><span class="n">{{ "{:,.2f}".format(c.payable) }}</span><span>payable (USD)</span></div>
+    <div class="tile {% if c.fraud_score >= 50 %}warn{% endif %}"><span class="n">{{ "%.0f" | format(c.fraud_score) }}</span><span>fraud score</span></div>
+    <div class="tile"><span class="n">{{ c.route | replace("_", " ") }}</span><span>route</span></div>
+  </section>
+  <dl>
+    <dt>Policy</dt><dd>{{ c.policy_number }}</dd>
+    <dt>Claimant</dt><dd>{{ c.claimant_masked }}</dd>
+    <dt>Incident</dt><dd>{{ c.incident_type }} on {{ c.incident_date }}</dd>
+    <dt>Coverage</dt><dd>{{ c.coverage_status | replace("_", " ") }}</dd>
+    <dt>Recovery opportunity</dt><dd>{% if c.subrogation %}yes{% else %}no{% endif %}</dd>
+    <dt>Adjuster decision</dt><dd>{{ (c.adjuster_decision or "pending") | replace("_", " ") }}{% if c.adjuster_note %} &middot; {{ c.adjuster_note }}{% endif %}</dd>
+  </dl>
+  <h2>Next actions</h2>
+  <ol>
+    {% for a in c.next_actions %}<li>{{ a }}</li>{% endfor %}
+  </ol>
+</body>
+</html>
