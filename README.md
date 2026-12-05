@@ -1,4 +1,4 @@
-# ADK Insurance Claims Agent
+# Claim Triage Copilot
 
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Google ADK](https://img.shields.io/badge/Google%20ADK-2.x-4285F4?logo=google&logoColor=white)
@@ -117,7 +117,7 @@ sequenceDiagram
 ## Repository structure
 
 ```
-insurance-claims-agent/
+claim-triage-copilot/
 ├── claimsdesk/                  # ADK agent package (root_agent lives in agent.py)
 │   ├── agent.py                 # agent graph
 │   ├── prompts.py               # per-agent instructions, rendered with today's date and language
@@ -145,8 +145,8 @@ insurance-claims-agent/
 Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/), and for live runs a Google Cloud project with the Vertex AI API enabled.
 
 ```bash
-git clone https://github.com/Ashwinikumar1/insurance-claims-agent.git
-cd insurance-claims-agent
+git clone https://github.com/Ashwinikumar1/claim-triage-copilot.git
+cd claim-triage-copilot
 uv sync                      # add --extra live for Agent Engine / Firestore clients
 uv run pytest                # offline, no credentials needed
 ```

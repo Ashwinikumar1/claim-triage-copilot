@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gcparch import Arch  # noqa: E402
 
 d = Arch(
-    "ADK Insurance Claims Agent — Google Cloud Architecture",
+    "Claim Triage Copilot — Google Cloud Architecture",
     "us-central1  ·  ADK agent graph on Vertex AI Agent Engine  ·  Gemini 2.5 Flash for chat and photos",
 )
 
