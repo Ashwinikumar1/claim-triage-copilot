@@ -39,7 +39,7 @@ EXCLUSION_PATTERNS: dict[str, tuple[str, ...]] = {
             r"\bon (?:a|my) (?:paid )?delivery (?:shift|run)\b",
             r"\bcarrying a paying passenger\b", r"\bi was driving for (?:a )?ride-?hailing\b"),
 }
-_NEGATION = re.compile(r"\b(not|never|no|wasn't|weren't|didn't|hadn't)\b[\w\s']{0,12}$")
+_NEGATION = re.compile(r"\b(not|never|no|wasn't|weren't|didn't|hadn't)\b[\w\s']{0,28}$")
 
 
 def detect_exclusions(narrative: str) -> list[str]:
@@ -49,7 +49,7 @@ def detect_exclusions(narrative: str) -> list[str]:
     for clause_id, patterns in EXCLUSION_PATTERNS.items():
         for pat in patterns:
             for m in re.finditer(pat, text):
-                prefix = text[max(0, m.start() - 20) : m.start()]
+                prefix = text[max(0, m.start() - 40) : m.start()]
                 if clause_id != "5.3" and _NEGATION.search(prefix):
                     continue
                 hits.append(clause_id)

@@ -127,6 +127,13 @@ def merge_fnol(
     if "photo_refs" in clean:
         clean["photo_refs"] = sorted(set(base.get("photo_refs", [])) | set(clean["photo_refs"]))
     errors: list[str] = []
+    if "incident_date" in clean:
+        try:
+            if date.fromisoformat(str(clean["incident_date"])) > today:
+                errors.append("incident_date: the incident date is in the future")
+                clean.pop("incident_date")
+        except ValueError:
+            pass  # reported by pydantic below
 
     candidate = {**base, **clean}
     candidate.setdefault("report_date", today.isoformat())
